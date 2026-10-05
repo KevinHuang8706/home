@@ -1,20 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel = "stylesheet" href="style.css">
-    <title>Tianyang (Kevin) Huang: Personal Website and Portfolio</title>
-    <script type="module" src="global.js"></script>
-    <script src = "index.js" type="module">ß</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tianyang (Kevin) Huang</title>
+  <meta name="description" content="Tianyang (Kevin) Huang, undergraduate researcher at UC San Diego working on AI evaluation without gold answers, AI for science and engineering, and open world models. Applying to PhD programs for Fall 2027.">
+  <meta name="author" content="Tianyang (Kevin) Huang">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kevinhuang8706.github.io/portfolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tianyang (Kevin) Huang">
+  <meta property="og:description" content="Checking AI agents when no gold answer exists. AI for science and engineering, and open world models. UC San Diego.">
+  <meta property="og:url" content="https://kevinhuang8706.github.io/portfolio/">
+  <meta property="og:image" content="https://kevinhuang8706.github.io/portfolio/img/kevin_huang.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b64c2'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23ffffff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="profile-stats">
-        <h3>My GitHub Stats</h3>
-        <dl></dl>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="topbar" aria-label="Primary">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top">Kevin Huang</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li class="wide"><a href="#papers">Publications</a></li>
+        <li class="wide"><a href="#research-experience">Research Experience</a></li>
+        <li class="wide"><a href="#experience">Experience</a></li>
+        <li><a href="Kevin_Huang_CV.pdf">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+
+    <!-- ============ Profile ============ -->
+    <header class="profile" id="top">
+      <img class="avatar" src="img/kevin_huang.jpg" width="800" height="1000" alt="Portrait of Tianyang (Kevin) Huang">
+      <div class="profile-text">
+        <h1>Tianyang (Kevin) Huang</h1>
+        <p class="links">
+          <a href="mailto:tih009@ucsd.edu">tih009@ucsd.edu</a>
+          <a href="Kevin_Huang_CV.pdf">CV</a>
+          <a href="https://github.com/KevinHuang8706">GitHub</a>
+        </p>
       </div>
-    <h1>Tianyang (Kevin) Huang</h1>
-    <p>I am a second year Data Science and Math-CS major at UCSD.</p>
-    <img src="img/profile_pic.png" alt="Profile Pic (Taken at Diamond Head, Honolulu)" width="280" height="210">
+    </header>
+
+    <!-- ============ About ============ -->
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>
+        I work on checking AI agents when <em>no gold answer exists</em>, and on what agents learn when they train against those checks.
+        I pursue this in two settings: <a href="#r-science">AI for science and engineering</a>, where I grade AI-written code against physics,
+        and <a href="#r-worlds">open world models</a>, where embodied agents practice tasks too costly or unsafe to learn in the physical world.
+      </p>
+      <p class="bio">
+        <a>I have worked with Professor John Hwang </a>
+      </p>
+      <p class="interests"><strong>Interests:</strong>
+        AI for science and engineering, AI research systems, LLM evaluation, open world models, embodied agents
+      </p>
+
+      <h3 class="subhead" id="education">Education</h3>
+      <ul class="rows">
+        <li>
+          <time>2023 &ndash; now</time>
+          <div><b>University of California San Diego</b>
+            <span class="badge">Double major</span>
+            <span class="badge badge-strong">GPA 3.961 / 4.0</span>
+            <p class="meta">B.S. Data Science and B.S. Mathematics-Computer Science &middot; Class of 2027 (expected)</p></div>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- ============ Research ============ -->
+    <section id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <div class="themes">
+        <div class="theme" id="r-science">
+          <h3>AI for science and engineering</h3>
+          <p>
+            I build evaluations that grade AI-written scientific code against physics instead of an LLM judge,
+            and I&rsquo;m starting work on using LLMs and VLMs to explain what climate neural networks have learned.
+          </p>
+          <p class="brackets"><a href="#p-mdobench">MDOBench</a> <a href="#p-climate">White-boxing climate networks</a></p>
+        </div>
+        <div class="theme" id="r-worlds">
+          <h3>Open world models</h3>
+          <p>
+            I use open-world simulators such as SimWorld to study how embodied agents learn,
+            and how to judge whether a generated world is coherent and useful enough to train in.
+          </p>
+          <p class="brackets"><a href="#p-simworld">Code4Scene</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Publications ============ -->
+    <section id="papers" aria-labelledby="papers-h">
+      <h2 id="papers-h">Publications &amp; Manuscripts</h2>
+      <ul class="entries">
+        <li class="entry">
+          <p class="entry-title">MDOBench: Grading LLM-generated Multidisciplinary Design Optimization Code</p>
+          <p class="venue">Under submission to TMLR. First author.</p>
+        </li>
+        <li class="entry">
+          <p class="entry-title">Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes</p>
+          <p class="venue"><a href="https://arxiv.org/abs/2609.36777">arXiv:2609.36777</a>. Under submission to ICLR 2027. Co-author; developed the Embodied Utility Score.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Research Experience ============ -->
+    <section id="research-experience" aria-labelledby="research-experience-h">
+      <h2 id="research-experience-h">Research Experience</h2>
+      <div class="entries">
+
+        <article class="entry" id="p-mdobench">
+          <h3 class="entry-title">MDOBench</h3>
+          <p class="meta">LSDO Lab, UC San Diego &middot; with John Hwang and Michael Warner</p>
+          <p class="venue"><span class="tag">Under submission to TMLR</span></p>
+          <p><b class="lbl">Problem.</b>
+            Frontier models write engineering code that runs, and nothing checks whether the physics underneath it is right.
+            Execution-based coding benchmarks cannot tell the difference.</p>
+          <p><b class="lbl">Work.</b>
+            MDOBench grades LLM-generated multidisciplinary design optimization (MDO) code against physics itself:
+            derivative consistency, metamorphic relations, and a gold-free first-order optimality certificate, with no LLM judge in the loop.
+            I audit each problem by mutation testing: I plant physics errors and confirm that the intended check fails on each one.
+            A frontier-model evaluation locates the hard failure: code that runs and converges while the physics or the returned optimum is wrong,
+            with nothing in the run to say so.</p>
+          <p><b class="lbl">Origin.</b>
+            The benchmark grew out of a retrieval-grounded ReAct agent for engineering code. That agent hallucinated APIs and had no way to judge
+            its own correctness, so I moved from building the agent to building the measurement.</p>
+        </article>
+
+        <article class="entry" id="p-simworld">
+          <h3 class="entry-title">Code4Scene: embodied utility of generated 3D scenes</h3>
+          <p class="meta">Q-Lab, UC San Diego &middot; with Xiaokang Ye and Lianhui Qin</p>
+          <p class="venue"><span class="tag">Under submission to ICLR 2027</span></p>
+          <p><b class="lbl">Problem.</b>
+            LLM coding agents can build and edit 3D scenes in Unreal Engine, and a scene that matches its prompt can still fail the embodied agents that later use it.</p>
+          <p><b class="lbl">Work.</b>
+            Code4Scene benchmarks coding agents that construct and edit 3D scenes, scoring them with VLM semantic verification and rule-based physical checks.
+            I developed its Embodied Utility Score: a player agent navigates routes through the generated scene, and the score combines object reachability
+            and route completion. The paper reports it apart from the benchmark score. <a href="https://arxiv.org/abs/2609.36777">arXiv:2609.36777</a></p>
+          <p><b class="lbl">Platform.</b>
+            I rebuilt the lab&rsquo;s platform connecting LLM agents to Unreal Engine 5, a Model Context Protocol bridge with semantic asset retrieval,
+            and built a drone flight simulator in UE5.</p>
+        </article>
+
+        <article class="entry" id="p-climate">
+          <h3 class="entry-title">White-boxing climate neural networks</h3>
+          <p class="meta">Climate Analytics Lab, Scripps Institution of Oceanography and HDSI &middot; with Duncan Watson-Parris</p>
+          <p class="venue"><span class="tag tag-progress">In progress, started Sep 2026</span></p>
+          <p><b class="lbl">Problem.</b>
+            Neural networks now emulate and parameterize parts of the climate system, and climate scientists struggle to verify what those networks have learned.</p>
+          <p><b class="lbl">Work.</b>
+            I started a project with a master&rsquo;s student in the lab that uses LLMs and vision-language models to explain what a trained
+            climate network encodes, in terms a climate scientist can check.</p>
+        </article>
+
+        <article class="entry" id="p-capstone">
+          <h3 class="entry-title">Structural vs. Chemical: A Statistical Approach to the Multimodal Covariance Structure of the Human Brain</h3>
+          <p class="meta">HDSI Data Science Capstone, UC San Diego &middot; mentored by Armin Schwartzman and Gabriel Riegner &middot; with Kevin Souder</p>
+          <p class="venue"><span class="tag">2026 HDSI Capstone Showcase</span></p>
+          <p class="brackets">
+            <a href="https://kevinhuang8706.github.io/dsc_capstone_website/">Website</a>
+            <a href="https://kevinhuang8706.github.io/dsc_capstone_website/assets/report.pdf">Report</a>
+            <a href="https://kevinhuang8706.github.io/dsc_capstone_website/assets/poster.pdf">Poster</a>
+            <a href="https://github.com/kesouder/BrainMap_Analysis">Code</a>
+          </p>
+          <p class="mentor"><b class="lbl">Mentor.</b>
+            Armin Schwartzman mentored this work across both quarters of the capstone. The first quarter covered statistical methods
+            for comparing brain maps under spatial autocorrelation; the second applied them in this study.</p>
+          <p><b class="lbl">Problem.</b>
+            Do the brain&rsquo;s physical structures dictate its functional and chemical activity, or do the two operate as
+            semi-independent systems? Neuroscience often studies these layers in isolation.</p>
+          <p><b class="lbl">Work.</b>
+            We placed structural maps (gene expression, myelin, cortical thickness, allometric scaling) and functional and chemical maps
+            (serotonin receptor density, glucose metabolism, functional gradient, intersubject variability) on a common cortical surface
+            and measured how they covary. Spin-test null models controlled for spatial autocorrelation, with max-T correction across
+            comparisons. PCA and hierarchical clustering then separated a global coupling axis from a structure-versus-function axis.</p>
+          <p><b class="lbl">Finding.</b>
+            Structure and function track each other in primary sensory and motor cortex and diverge in association cortex:
+            anatomy shapes the brain&rsquo;s chemical and functional maps without dictating them.</p>
+        </article>
+
+
+      </div>
+    </section>
+
+    <!-- ============ Experience ============ -->
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+      <ul class="rows">
+        <li>
+          <time>2026 &ndash; now</time>
+          <div><b>Climate Analytics Lab</b>, <i>Undergraduate Researcher</i>
+            <p class="meta">UC San Diego, Scripps Institution of Oceanography and HDSI &middot; Advisor: Duncan Watson-Parris</p></div>
+        </li>
+        <li>
+          <time>2026 &ndash; now</time>
+          <div><b>Q-Lab</b>, <i>Undergraduate Researcher</i>
+            <p class="meta">UC San Diego &middot; Advisors: Lianhui Qin, Zhiting Hu, Xiaokang Ye</p></div>
+        </li>
+        <li>
+          <time>2025 &ndash; 2026</time>
+          <div><b>HDSI Data Science Capstone</b>, <i>Capstone Researcher</i>
+            <p class="meta">UC San Diego &middot; Mentors: Armin Schwartzman, Gabriel Riegner</p></div>
+        </li>
+        <li>
+          <time>2025 &ndash; now</time>
+          <div><b>LSDO Lab</b>, <i>Undergraduate Researcher</i>
+            <p class="meta">UC San Diego &middot; Advisors: John Hwang, Michael Warner</p></div>
+        </li>
+        <li>
+          <time>2024</time>
+          <div><b>iFLYTEK</b>, <i>ML Engineer Intern</i>
+            <p>Production pipelines needed feature extraction that an LLM could perform in context. I ran LoRA fine-tuning and successive
+              prompt-engineering iterations against that target, raising in-context extraction accuracy and the quality of the SFT data feeding later training.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Service ============ -->
+    <section id="service" aria-labelledby="service-h">
+      <h2 id="service-h">Service</h2>
+      <ul class="rows">
+        <li>
+          <time>2024 &ndash; 2026</time>
+          <div><b>IEEE Eta Kappa Nu (HKN)</b>, <i>Sponsorship Chair, then Treasurer</i>
+            <p>Managed chapter funds, ran fundraiser events, and hosted networking events with industry and academic panelists and alumni.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Earlier projects ============ -->
+    <section id="earlier" aria-labelledby="earlier-h">
+      <h2 id="earlier-h">Earlier Projects</h2>
+      <ul class="rows">
+        <li>
+          <time>2025</time>
+          <div><b><a href="https://github.com/AL2024UCSD/sp500trends">S&amp;P 500 trends and geopolitical risk</a></b>
+            <p>Tested whether geopolitical risk explains movement in S&amp;P 500 returns, holding the claim to stationarity checks, lagged regression, and significance testing before any causal reading.</p></div>
+        </li>
+        <li>
+          <time>2024</time>
+          <div><b>Airbnb price prediction</b>
+            <p>Pulled predictive signal out of unstructured listing text through NLP feature extraction, then fed those features to gradient-boosted regression for price.</p></div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer wrap">
+    <p>Last updated September 2026</p>
+  </footer>
 </body>
 </html>

@@ -1,757 +1,323 @@
-/* Enable automatic dark mode */
-html {
-  color-scheme: light dark;
-}
-body {
-  max-width: 100ch;
-  margin-inline: max(1em, (100% - 100ch) / 2);
-  font: 100%/1.5 system-ui;
-  background: #f8fafb;
-}
+/* ==========================================================================
+   Tianyang (Kevin) Huang: academic homepage
+   Compact single-column layout. White as the main color, light blue as the secondary.
+   ========================================================================== */
 
-h1 {
-  color: #333;
-}
-
-nav {
-  display: flex;
-  margin-bottom: 1.5em;
-  /*border-bottom: 1px solid oklch(80% 3% 200);*/
-  --border-color: oklch(50% 10% 200 / 40%);
-  border-bottom: 1px solid var(--border-color);
-}
-
-nav a {
-  flex: 1;
-  padding: 0.5em;
-  text-align: center;
-  text-decoration: none;
-  color: inherit;
-}
-
-nav a.current {
-  /* Update to use the border color variable */
-  border-bottom: 0.4em solid var(--border-color);
-  padding-bottom: 0.1em;
-}
-
-nav a:hover {
-  background-color: color-mix(in oklch, var(--color-accent, oklch(70% 10% 250)), canvas 85%);
-  border-bottom: 0.4em solid oklch(54% 19% 250); /* Vibrant blue accent */
-  color: oklch(40% 0% 0); /* Darker text on hover */
-  transition: all 0.2s ease-in-out;
-}
-
-form {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1em;
-  align-items: center;
-}
-
-label {
-  grid-column: 1;
-  justify-self: end;
-  padding-right: 1em;
-}
-
-input:not([type="submit"]), textarea {
-  grid-column: 2;
-}
-
-input[type="submit"] {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: 100%;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 50px;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
-  align-items: center;
-  gap: 1em;
-}
-
-article {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-}
-
-h2 {
-  margin: 0;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  line-height: 1.1;
-  text-wrap: balance;
-  margin-block: 0.5em 0.25em;
-}
-
-header {
-  text-align: center;
-  margin: 2rem 0;
-  padding: 2rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-header h2 {
-  font-size: 2.2rem;
-  color: #2c3e50;
-  margin: 0 0 0.5rem;
-}
-
-header p {
-  color: #7f8c8d;
-  font-size: 1.1rem;
-}
-
-
-section {
-  margin: 2rem 0;
-  padding: 2rem;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-h2 {
-  font-size: 1.8rem;
-  color: #2c3e50;
-  border-bottom: 2px solid #3498db;
-  padding-bottom: 0.5rem;
-  margin: 0 0 1.5rem;
-}
-
-/* Experience Timeline */
-article.job {
-  position: relative;
-  padding: 1.5rem;
-  margin: 1.5rem 0;
-  border-left: 3px solid #3498db;
-  background: #f8fafb;
-}
-
-article.job::before {
-  content: "▹";
-  position: absolute;
-  left: -14px;
-  top: 1.5rem;
-  color: #3498db;
-  font-size: 1.4rem;
-  background: white;
-}
-
-article.job h3 {
-  font-size: 1.3rem;
-  margin: 0 0 0.5rem;
-  color: #2c3e50;
-}
-
-article.job p:first-of-type {
-  color: #7f8c8d;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-
-
-/* Project Cards */
-article.project {
-  padding: 1.5rem;
-  margin: 1.5rem 0;
-  border: 1px solid #ecf0f1;
-  border-radius: 8px;
-  transition: transform 0.2s ease;
-}
-
-article.project:hover {
-  transform: translateY(-3px);
-}
-
-
-/* Print Optimization */
-@media print {
-  section {
-    box-shadow: none;
-    background: none;
-    padding: 0 !important;
-  }
-  
-  article.job {
-    border-left: 2px solid #ccc;
-    background: none;
-  }
-  
-  header {
-    background: none;
-  }
-}
-
-.color-scheme {
-  position: fixed;     /* stick it to the viewport */
-  top: 0.5rem;         /* a little distance from the very top */
-  right: 1rem;         /* same distance from the right edge */
-  z-index: 999;        /* sit above the nav bar */
-  font-size: 80%;
-  padding: 0.5rem;
-  border-radius: 4px;
-  background: rgba(255,255,255,0.8);
-}
-
-nav {
-  padding-top: 2.5rem;
-}
-
-/* Dark mode styles using .dark class */
-html.dark body {
-  background: #1a1e22;
-  color: #f8fafb;
-}
-
-html.dark h1,
-html.dark h2,
-html.dark h3,
-html.dark h4,
-html.dark h5,
-html.dark h6 {
-  color: #f8fafb;
-}
-
-html.dark nav a:hover {
-  color: oklch(95% 0% 0);
-}
-
-html.dark header {
-  background: #2c3e50;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-
-html.dark header h2 {
-  color: #ecf0f1;
-}
-
-html.dark header p {
-  color: #bdc3c7;
-}
-
-html.dark section {
-  background: #2c3e50;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-}
-
-html.dark article.job {
-  background: #34495e;
-}
-
-html.dark article.job::before {
-  background: #2c3e50;
-}
-
-html.dark article.job h3 {
-  color: #ecf0f1;
-}
-
-html.dark article.job p:first-of-type {
-  color: #bdc3c7;
-}
-
-html.dark article.project {
-  border-color: #34495e;
-}
-
-html.dark #skills li {
-  background: #34495e;
-}
-
-html.dark .color-scheme {
-  background: rgba(44, 62, 80, 0.8);
-}
-
-#profile-stats {
-  margin: 2rem 0;
-  padding: 1.5rem;
-  background: var(--stats-bg, #f8f9fa);
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-#profile-stats dl {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-}
-
-#profile-stats dt {
-  grid-row: 1;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--stats-label, #666);
-  margin-bottom: 0.5rem;
-}
-
-#profile-stats dd {
-  grid-row: 2;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0;
-  color: var(--stats-number, #2c3e50);
-}
-
-/* Dark mode styles */
-.dark #profile-stats {
-  --stats-bg: #2d2d2d;
-  --stats-label: #a0a0a0;
-  --stats-number: #f8fafb;
-}
-
-.dark #profile-stats dl {
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-/* Add these image-specific styles */
-.projects article img {
-  width: 100%;
-  height: 250px; /* Fixed height for consistency */
-  object-fit: cover;
-  object-position: center;
-  border-radius: 4px;
-  transition: transform 0.3s ease;
-}
-
-.projects article:hover img {
-  transform: scale(1.02);
-}
-
-/* Maintain existing grid layout */
-.projects {
-  /* Your existing grid styles preserved */
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
-  align-items: center;
-  gap: 1em;
-}
-
-/* Dark mode adjustment */
-.dark .projects article img {
-  filter: brightness(0.9) contrast(1.1);
-}
-
-.project-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25em;
-}
-
-/* style the year */
-.project-text .year {
-  color: gray;
-  font-family: Baskerville, serif;
-  font-variant-numeric: oldstyle-nums;
-  margin-top: 0.1em;
-}
-.swatch{
-  display: inline-flex;
-  width: 1em;
-  aspect-ratio: 1/1;
-  background-color: var(--color);
-  border-radius: 50%;
-}
-
-.legend {
-  list-style: none;   
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
-  gap: 1em;
-  border: 2px solid #b5b2b2;
-  padding: 1em;
-  margin: 1em;
-}
-
-.legend li{
-  display: flex;
-  align-items: center;
-  gap: 0.3em;           /* smaller than the grid gap */
-  padding: 0.25em; 
-}
-
-.container {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;  /* or center if you like them vertically aligned */
-  gap: 1em;
-}
-
-.container svg {
-  flex: 0 1 auto;
-  width: 100%;         /* fill whatever space you can get */
-  height: auto;        /* preserve aspect ratio */
-  max-width: 20em;
-}
-
-.container .legend{
-  flex: 1 1 auto;
-}
-
-.searchBar {
-  /* Fill available width of its parent… */
-  width: 100%;
-  /* …but no more than about 40 characters (using the “ch” unit)… */
-  max-width: 40ch;
-  /* Center it if its parent is wider */
-  margin: 0.5em auto;
-  /* Give it some breathing room */
-  padding: 0.5em 1em;
-  box-sizing: border-box; /* make padding count inside the width */
-  font-size: 1rem;
-  font-family: inherit;
-}
-
-&:has(path:hover){
-  path:not(:hover){
-    opacity: 0.5;
-  }
-}
-svg path {
-  transition: 300ms;
-  cursor: pointer;
-}
-svg:has(path.selected) path:not(.selected) {
-  opacity: 0.5;
-}
 :root {
-  --color-selected: oklch(60% 45% 0);
+  --paper: #ffffff;
+  --surface: #f3f8fe;
+  --sky: #e4f0fc;
+  --sky-strong: #cfe3f8;
+  --ink: #1f2733;
+  --ink-2: #4a5566;
+  --ink-3: #737f90;
+  --rule: #e3eaf2;
+  --accent: #1b64c2;
+  --accent-ink: #124c98;
+  --progress: #0f766e;
+  --progress-soft: #def3f0;
+
+  --sans: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --maxw: 60rem;
+
+  color-scheme: light;
 }
 
-/* Selected slice gets a uniform, overriding fill */
-svg path.selected {
-  fill: var(--color-selected) !important;
-  opacity: 1 !important;
-}
-ul.legend li.selected {
-  --color: var(--color-selected) !important;
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-#stats {
-  margin: 0.1rem 0;
-  padding: 0.75rem;
-  background: var(--stats-bg, #f8f9fa);
-  /*border-radius: 1px;*/
-  /*box-shadow: 0 2px 6px rgba(0,0,0,0.1);*/
-}
-
-#stats dl {
-  display: grid;
-  /* fill columns left→right */
-  grid-auto-flow: column;
-  /* two rows: labels on top, values on bottom */
-  grid-template-rows: auto auto;
-  /* vertical gap between DT and DD, horizontal gap between stats */
-  gap: 0.25rem 1.5rem;
-}
-
-#stats dt {
-  grid-row: 1;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--stats-label, #666);
-  margin-bottom: 0.1rem;
-}
-
-#stats dd {
-  grid-row: 2;
-  font-size: 1.3rem;
-  font-weight: 600;
+body {
   margin: 0;
-  color: var(--stats-number, #2c3e50);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Dark‐mode overrides */
-html.dark #stats {
-  --stats-bg: #2d2d2d;
-  --stats-label: #a0a0a0;
-  --stats-number: #f8fafb;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-ink); text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
-dl.info {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.25em 1em;
-  margin: 0;
-  padding: 0.5em 1em;
-  background: rgba(255, 255, 255, 0.9);
-  color: #333;
-  border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
-  font-size: 0.9rem;
-  transition: opacity 200ms ease, visibility 200ms ease;
+.skip {
+  position: absolute; left: -999px; top: 0.5rem; z-index: 100;
+  padding: 0.4rem 0.7rem; background: var(--ink); color: #fff; font-size: 0.85rem;
 }
+.skip:focus { left: 0.5rem; }
 
-/* hide when [hidden], but allow immediate show if hovered/focused */
-dl.info[hidden]:not(:hover):not(:focus-within) {
-  opacity: 0;
-  visibility: hidden;
-}
+/* ---------- Top bar ---------- */
 
-#commit-tooltip {
-  position: fixed;
-  background: white;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  padding: 10px;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
-  z-index: 9999;
-  pointer-events: none;
-  display: none;
-}
-
-.tooltip {
-  font-size: 12px;
-  position: fixed;
+.topbar {
+  position: sticky;
   top: 0;
-  left: 0;
-  pointer-events: none; /* let mouse pass through except on children */
-  z-index: 9999;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
 }
 
-.tooltip dt {
-  font-weight: bold;
-  margin-top: 5px;
-}
-
-.tooltip dd {
-  margin-left: 10px;
-}
-/* circle hover scaling */
-circle {
-  transition: 200ms transform;
-  pointer-events: all;
-  transform-origin: center;
-  transform-box: fill-box;
-  @starting-style {
-    r: 0;
-  }
-}
-
-circle:hover {
-  transform: scale(1.5);
-  cursor: pointer;
-}
-@keyframes marching-ants {
-  to {
-    stroke-dashoffset: -8; /* 5 + 3 */
-  }
-}
-
-.selection {
-  fill-opacity: 0.1;
-  stroke: black;
-  stroke-opacity: 0.7;
-  stroke-dasharray: 5 3;
-  animation: marching-ants 2s linear infinite;
-}
-circle.selected {
-  fill: #ff6b6b;
-}
-#language-breakdown {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: auto auto auto; /* 3 rows: name, count, percent */
-  gap: 0.25rem 1.5rem;                 /* vertical then horizontal gap */
-  text-align: center;
-}
-/* language name */
-#language-breakdown dt {
-  font-size: 0.5rem;
-  font-weight: 600;
-  color: #333;
-}
-
-#language-breakdown > *:nth-child(3n+1) {
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: #333;
-}
-
-/* 2nd item = "{count} lines" */
-#language-breakdown > *:nth-child(3n+2) {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #2c3e50;
-}
-
-/* 3rd item = "(percentage)" */
-#language-breakdown > *:nth-child(3n+3) {
-  font-size: 0.8rem;
-  color: #666;
-}
-
-.time-filter-label {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
+.topbar-inner {
+  display: flex;
   align-items: center;
-  gap: 0.5rem 1rem; /* 0.5rem row-gap, 1rem column-gap */
-  width: 100%;
-  margin: 1.5rem 0;
-  margin-bottom: 0.3rem;
+  justify-content: space-between;
+  height: 3rem;
 }
 
-/* Row 1, col 1: the “Show commits until:” text */
-.time-filter-label > span {
-  grid-column: 1;
-  grid-row: 1;
+.wordmark { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.wordmark:hover { color: var(--accent); text-decoration: none; }
+
+.topbar ul { display: flex; gap: 1.4rem; font-size: 0.95rem; }
+.topbar ul a { color: var(--ink-2); }
+.topbar ul a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---------- Profile ---------- */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  scroll-margin-top: 4rem;
 }
 
-/* Row 1, col 2: the slider */
-.time-filter-label > input[type="range"] {
-  grid-column: 2;
-  grid-row: 1;
-  width: 100%;
-  max-width: none;
+.avatar {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 32%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 1px var(--sky-strong), 0 6px 18px rgba(27, 100, 194, 0.12);
 }
 
-/* Row 2, col 2: the time, right-justified */
-.time-filter-label > time {
-  grid-column: 2;
-  grid-row: 2;
-  justify-self: end;
+.profile h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--sky);
+  border: 1px solid var(--sky-strong);
   white-space: nowrap;
+  vertical-align: 0.08em;
 }
+.badge-strong { color: #fff; background: var(--accent); border-color: var(--accent); }
 
-/* 1) Make .files a vertical list, one entry per row */
-.files {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;            /* space between each file‐row */
-  margin: 1rem 0 2rem;
-  padding: 0;
-}
-
-/* 2) Each file‐row is a flex container: filename on left, dots on right */
-.files > div {
-  display: flex;
-  align-items: flex-start; /* top-align the dots to the filename */
-  gap: 1rem;               /* space between name and dots */
-}
-
-/* 3) Style the filename container */
-.files dt {
-  margin: 0;
-  padding: 0;
-  font-weight: bold;
-}
-.files code {
-  font-family: monospace;
-}
-
-/* 4) Make the dd into a horizontal, wrapping row of dots */
-.files dd {
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.08em;
-  margin: 0;
-  padding: 0;
+  gap: 0.2rem 0;
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+}
+.links a + a::before {
+  content: "/";
+  display: inline-block;
+  margin: 0 0.6rem;
+  color: var(--ink-3);
 }
 
-/* 5) Your dot style remains the same */
-.line {
-  width: 0.25em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  /* background-color set from JS */
+/* ---------- Sections ---------- */
+
+section {
+  margin-top: 2rem;
+  scroll-margin-top: 3.5rem;
 }
 
-:global(body){
-  max-width: min(120ch, 80vw);
+section h2 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--ink);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 2px solid var(--accent);
 }
 
-/* 1) Make the two-column layout fill viewport height */
-#scrolly-1 {
-  display: flex;
-  gap: 1rem;
-  padding-bottom: 10vh;
+section > p + p { margin-top: 0.6rem; }
+
+em { font-style: italic; }
+
+.interests { color: var(--ink-2); }
+.interests strong { color: var(--ink); }
+
+.meta { color: var(--ink-3); font-size: 0.93rem; }
+
+/* ---------- Education block under About ---------- */
+
+.subhead {
+  margin: 1.1rem 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  scroll-margin-top: 3.5rem;
 }
 
-/* 2) Left panel is the scrolling container */
-#scatter-story {
-  position: relative;
-  flex: 0 1 50ch;         /* keep it narrow-ish but allow shrink */
-  overflow-y: auto;       /* scroll just this panel */   /* runway for the last step to stick */
+/* ---------- Research themes ---------- */
+
+.thread {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--sky-strong);
+  color: var(--ink-2);
+  font-style: italic;
+  margin-bottom: 0.8rem;
 }
 
-/* 3) Right panel is the sticky chart of exactly viewport height */
-#chart {
-  flex: 1 1 0%;
-  position: sticky;
-  top: 0;
-  left:0;
-  bottom: auto;
-  height: 60vh; 
-  gap: 1rem;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  overflow: visible;      /* exactly the height of the viewport */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-/* 4) Make sure your SVG itself scales to its container */
-#chart svg {
+.theme {
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  scroll-margin-top: 4rem;
+}
+.theme:target { border-color: var(--accent); }
+.theme h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.3rem; }
+.theme p { color: var(--ink-2); font-size: 0.95rem; }
+.theme .brackets { margin-top: 0.4rem; }
+
+/* ---------- Bracketed link rows: [Website] [Paper] [Code] ---------- */
+
+.brackets { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; }
+.brackets a::before { content: "["; }
+.brackets a::after { content: "]"; }
+
+/* ---------- Entries (publications and projects) ---------- */
+
+.entry {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 3.5rem;
+}
+.entry:first-child { padding-top: 0.1rem; }
+.entry:last-child { border-bottom: 0; }
+
+/* Optional thumbnail: add <img class="thumb"> as the first child of an entry. */
+.entry:has(> .thumb) {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+.entry > .thumb {
+  grid-row: 1 / span 20;
   width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
 
-/* 5) Your .step styles can stay the same, or tweak margin-bottom: */
-.step {
-  padding: 1rem;
-  margin-bottom: 2vh;     /* gives each step some vertical breathing room */
-  min-height: 3vh;
-  opacity: 0.6;
-  transition: opacity 300ms;
-}
-.step.active {
-  opacity: 1;
-  background: rgba(0,0,0,0.05);
-  border-left: 3px solid steelblue;
-  padding-left: 10px;
+.entry-title { font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+
+.entry > p { margin-top: 0.2rem; }
+.entry > p:not(.meta):not(.venue):not(.brackets):not(.entry-title) { color: var(--ink-2); font-size: 0.96rem; }
+
+.venue { color: var(--ink-2); font-style: italic; }
+
+.lbl { color: var(--ink); font-weight: 700; }
+
+.mentor {
+  padding: 0.35rem 0.7rem;
+  background: var(--sky);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
 }
 
-/* container flexes two equal halves */
-#scrolly-2 {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding-bottom: 50vh; /* allow final step to stick */
+.tag {
+  display: inline-block;
+  padding: 0.02rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--sky);
+}
+.tag-progress { color: var(--progress); background: var(--progress-soft); }
+
+/* ---------- Rows (experience, education, earlier projects) ---------- */
+
+.rows li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+}
+.rows time { color: var(--ink-3); font-size: 0.93rem; white-space: nowrap; padding-top: 0.08rem; }
+.rows i { color: var(--ink-2); }
+.rows p { margin-top: 0.1rem; }
+.rows p:not(.meta) { color: var(--ink-2); font-size: 0.96rem; }
+.rows b a { color: var(--ink); }
+.rows b a:hover { color: var(--accent); }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
-/* both children share the row equally */
-#scrolly-2 > * {
-  flex: 1 1 0%;
-  min-width: 0;
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .topbar .wide { display: none; }
+  .profile { gap: 0.9rem; padding: 0.8rem 0.9rem; }
+  .avatar { width: 4.75rem; height: 4.75rem; }
+  .profile h1 { font-size: 1.4rem; }
+  .links { gap: 0.1rem 0.9rem; }
+  .links a + a::before { display: none; }
+  .themes { grid-template-columns: minmax(0, 1fr); }
+  .rows li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .entry:has(> .thumb) { grid-template-columns: minmax(0, 1fr); }
+  .entry > .thumb { grid-row: auto; margin-bottom: 0.6rem; }
 }
 
-/* left panel scrolls its content */
-#file-viz {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
-}
+/* ---------- Print ---------- */
 
-/* right panel is the scrolling container */
-#file-story {
-  position: relative;
-  overflow-y: visible;
-  top:0;
+@media print {
+  .topbar, .skip, .footer { display: none; }
+  body { font-size: 10pt; }
+  .profile, .theme, .mentor { background: none; border-color: #ccc; }
+  .entry, .rows li { break-inside: avoid; }
+  a { color: inherit; }
 }
