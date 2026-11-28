@@ -61,9 +61,6 @@
         I pursue this in two settings: <a href="#r-science">AI for science and engineering</a>, where I grade AI-written code against physics,
         and <a href="#r-worlds">open world models</a>, where embodied agents practice tasks too costly or unsafe to learn in the physical world.
       </p>
-      <p class="bio">
-        <a>I have worked with Professor John Hwang </a>
-      </p>
       <p class="interests"><strong>Interests:</strong>
         AI for science and engineering, AI research systems, LLM evaluation, open world models, embodied agents
       </p>
@@ -89,9 +86,9 @@
           <h3>AI for science and engineering</h3>
           <p>
             I build evaluations that grade AI-written scientific code against physics instead of an LLM judge,
-            and I&rsquo;m starting work on using LLMs and VLMs to explain what climate neural networks have learned.
+            and a benchmark that tests whether vision-language models can diagnose a climate model from its output figures alone.
           </p>
-          <p class="brackets"><a href="#p-mdobench">MDOBench</a> <a href="#p-climate">White-boxing climate networks</a></p>
+          <p class="brackets"><a href="#p-mdobench">MDOBench</a> <a href="#p-climate">Diagnosing climate models with VLMs</a></p>
         </div>
         <div class="theme" id="r-worlds">
           <h3>Open world models</h3>
@@ -109,8 +106,8 @@
       <h2 id="papers-h">Publications &amp; Manuscripts</h2>
       <ul class="entries">
         <li class="entry">
-          <p class="entry-title">MDOBench: Grading LLM-generated Multidisciplinary Design Optimization Code</p>
-          <p class="venue">Under submission to TMLR. First author.</p>
+          <p class="entry-title">MDOBench: A Coding Benchmark for Multidisciplinary Design Optimization</p>
+          <p class="venue"><b>Tianyang Huang</b>, Michael Warner, John T. Hwang. Manuscript in preparation, to be submitted to TMLR.</p>
         </li>
         <li class="entry">
           <p class="entry-title">Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes</p>
@@ -127,16 +124,17 @@
         <article class="entry" id="p-mdobench">
           <h3 class="entry-title">MDOBench</h3>
           <p class="meta">LSDO Lab, UC San Diego &middot; with John Hwang and Michael Warner</p>
-          <p class="venue"><span class="tag">Under submission to TMLR</span></p>
+          <p class="venue"><span class="tag tag-progress">In preparation, for TMLR</span></p>
           <p><b class="lbl">Problem.</b>
             Frontier models write engineering code that runs, and nothing checks whether the physics underneath it is right.
             Execution-based coding benchmarks cannot tell the difference.</p>
           <p><b class="lbl">Work.</b>
-            MDOBench grades LLM-generated multidisciplinary design optimization (MDO) code against physics itself:
-            derivative consistency, metamorphic relations, and a gold-free first-order optimality certificate, with no LLM judge in the loop.
-            I audit each problem by mutation testing: I plant physics errors and confirm that the intended check fails on each one.
-            A frontier-model evaluation locates the hard failure: code that runs and converges while the physics or the returned optimum is wrong,
-            with nothing in the run to say so.</p>
+            MDOBench is a suite of 66 multidisciplinary design optimization (MDO) problems with a grading harness that uses no LLM judge.
+            It checks the model and its derivatives against human-verified reference implementations, and checks the returned design
+            with first-order optimality conditions, so no reference optimum is needed.
+            I audit the harness by mutation testing: mutated implementations must fail at the expected check on every problem while the references pass.
+            In our frontier-model runs, coding agents almost never run the checks an MDO engineer would:
+            a finite-difference test of their derivatives or an optimality test of their answer.</p>
           <p><b class="lbl">Origin.</b>
             The benchmark grew out of a retrieval-grounded ReAct agent for engineering code. That agent hallucinated APIs and had no way to judge
             its own correctness, so I moved from building the agent to building the measurement.</p>
@@ -158,14 +156,15 @@
         </article>
 
         <article class="entry" id="p-climate">
-          <h3 class="entry-title">White-boxing climate neural networks</h3>
+          <h3 class="entry-title">Diagnosing climate models with vision-language models</h3>
           <p class="meta">Climate Analytics Lab, Scripps Institution of Oceanography and HDSI &middot; with Duncan Watson-Parris</p>
           <p class="venue"><span class="tag tag-progress">In progress, started Sep 2026</span></p>
           <p><b class="lbl">Problem.</b>
-            Neural networks now emulate and parameterize parts of the climate system, and climate scientists struggle to verify what those networks have learned.</p>
+            Agentic frameworks and vision-language models are starting to read climate-model figures,
+            and nothing tests whether they can diagnose a climate model without access to its source.</p>
           <p><b class="lbl">Work.</b>
-            I started a project with a master&rsquo;s student in the lab that uses LLMs and vision-language models to explain what a trained
-            climate network encodes, in terms a climate scientist can check.</p>
+            I am building a benchmark that perturbs the outputs of a differentiable climate model and asks whether a
+            vision-language model can diagnose the change from the output figures alone.</p>
         </article>
 
         <article class="entry" id="p-capstone">
@@ -263,7 +262,7 @@
   </main>
 
   <footer class="footer wrap">
-    <p>Last updated September 2026</p>
+    <p>Last updated November 2026</p>
   </footer>
 </body>
 </html>
