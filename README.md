@@ -1,6 +1,6 @@
 # Tianyang (Kevin) Huang: personal website
 
-Academic homepage served by GitHub Pages at <https://kevinhuang8706.github.io/portfolio/>.
+Academic homepage served by GitHub Pages at <https://kevinhuang8706.github.io/home/>.
 
 Static site with no build step: `index.html`, `style.css`, `img/`, and `Kevin_Huang_CV.pdf`.
 
